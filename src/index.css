@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Default teal palette (NeuroDeck brand) */
+    --background: 160 25% 97%;
+    --foreground: 160 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 20% 10%;
+    --primary: 161 76% 31%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 20% 93%;
+    --secondary-foreground: 160 20% 20%;
+    --muted: 160 10% 94%;
+    --muted-foreground: 160 10% 50%;
+    --accent: 160 20% 93%;
+    --accent-foreground: 161 76% 25%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 15% 88%;
+    --input: 160 15% 88%;
+    --ring: 161 76% 31%;
+    --bg-gradient-start: 160 30% 97%;
+    --bg-gradient-mid: 155 25% 97%;
+    --bg-gradient-end: 150 20% 98%;
+  }
+
+  /* TEAL */
+  [data-theme="teal"] {
+    --background: 160 calc(30% * var(--intensity-norm, 1) * 3) calc(100% - (2% * var(--intensity-norm, 1)));
+    --foreground: 160 20% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 20% 20%;
+    --primary: 161 calc(76% * var(--intensity-norm, 1) * 2) calc(100% - (65% * var(--intensity-norm, 1)));
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --secondary-foreground: 160 20% 20%;
+    --muted: 160 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --muted-foreground: 160 10% 55%;
+    --accent: 161 calc(76% * var(--intensity-norm, 1) * 2) calc(100% - (4% * var(--intensity-norm, 1)));
+    --accent-foreground: 161 76% 30%;
+    --destructive: 0 calc(84% * var(--intensity-norm, 1) * 2) calc(100% - (40% * var(--intensity-norm, 1)));
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --input: 160 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --ring: 161 calc(76% * var(--intensity-norm, 1) * 2) calc(100% - (65% * var(--intensity-norm, 1)));
+    --bg-gradient-start: 160 calc(80% * var(--intensity-norm, 1) * 2) calc(100% - (8% * var(--intensity-norm, 1)));
+    --bg-gradient-mid: 155 calc(80% * var(--intensity-norm, 1) * 2) calc(100% - (6% * var(--intensity-norm, 1)));
+    --bg-gradient-end: 140 calc(80% * var(--intensity-norm, 1) * 2) calc(100% - (4% * var(--intensity-norm, 1)));
+  }
+
+  /* VIOLET */
+  [data-theme="violet"] {
+    --background: 260 calc(30% * var(--intensity-norm, 1) * 3) calc(100% - (2% * var(--intensity-norm, 1)));
+    --foreground: 260 20% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 260 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 20% 20%;
+    --primary: 260 calc(85% * var(--intensity-norm, 1) * 2) calc(100% - (35% * var(--intensity-norm, 1)));
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --secondary-foreground: 260 20% 20%;
+    --muted: 260 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --muted-foreground: 260 10% 55%;
+    --accent: 260 calc(85% * var(--intensity-norm, 1) * 2) calc(100% - (4% * var(--intensity-norm, 1)));
+    --accent-foreground: 260 85% 40%;
+    --destructive: 0 calc(84% * var(--intensity-norm, 1) * 2) calc(100% - (40% * var(--intensity-norm, 1)));
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --input: 260 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --ring: 260 calc(85% * var(--intensity-norm, 1) * 2) calc(100% - (35% * var(--intensity-norm, 1)));
+    --bg-gradient-start: 260 calc(100% * var(--intensity-norm, 1) * 2) calc(100% - (7% * var(--intensity-norm, 1)));
+    --bg-gradient-mid: 260 calc(100% * var(--intensity-norm, 1) * 2) calc(100% - (5% * var(--intensity-norm, 1)));
+    --bg-gradient-end: 300 calc(90% * var(--intensity-norm, 1) * 2) calc(100% - (4% * var(--intensity-norm, 1)));
+  }
+
+  /* GREEN */
+  [data-theme="green"] {
+    --background: 140 calc(30% * var(--intensity-norm, 1) * 3) calc(100% - (2% * var(--intensity-norm, 1)));
+    --foreground: 140 20% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 140 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 20% 20%;
+    --primary: 142 calc(76% * var(--intensity-norm, 1) * 2) calc(100% - (64% * var(--intensity-norm, 1)));
+    --primary-foreground: 0 0% 100%;
+    --secondary: 140 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --secondary-foreground: 140 20% 20%;
+    --muted: 140 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --muted-foreground: 140 10% 55%;
+    --accent: 142 calc(76% * var(--intensity-norm, 1) * 2) calc(100% - (4% * var(--intensity-norm, 1)));
+    --accent-foreground: 142 76% 30%;
+    --destructive: 0 calc(84% * var(--intensity-norm, 1) * 2) calc(100% - (40% * var(--intensity-norm, 1)));
+    --destructive-foreground: 0 0% 100%;
+    --border: 140 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --input: 140 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --ring: 142 calc(76% * var(--intensity-norm, 1) * 2) calc(100% - (64% * var(--intensity-norm, 1)));
+    --bg-gradient-start: 140 calc(80% * var(--intensity-norm, 1) * 2) calc(100% - (8% * var(--intensity-norm, 1)));
+    --bg-gradient-mid: 140 calc(80% * var(--intensity-norm, 1) * 2) calc(100% - (6% * var(--intensity-norm, 1)));
+    --bg-gradient-end: 100 calc(80% * var(--intensity-norm, 1) * 2) calc(100% - (4% * var(--intensity-norm, 1)));
+  }
+
+  /* BLUE */
+  [data-theme="blue"] {
+    --background: 210 calc(30% * var(--intensity-norm, 1) * 3) calc(100% - (2% * var(--intensity-norm, 1)));
+    --foreground: 210 20% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 20%;
+    --primary: 217 calc(91% * var(--intensity-norm, 1) * 1.5) calc(100% - (40% * var(--intensity-norm, 1)));
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --secondary-foreground: 210 20% 20%;
+    --muted: 210 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --muted-foreground: 210 10% 55%;
+    --accent: 217 calc(91% * var(--intensity-norm, 1) * 1.5) calc(100% - (4% * var(--intensity-norm, 1)));
+    --accent-foreground: 217 91% 40%;
+    --destructive: 0 calc(84% * var(--intensity-norm, 1) * 2) calc(100% - (40% * var(--intensity-norm, 1)));
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --input: 210 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --ring: 217 calc(91% * var(--intensity-norm, 1) * 1.5) calc(100% - (40% * var(--intensity-norm, 1)));
+    --bg-gradient-start: 210 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (7% * var(--intensity-norm, 1)));
+    --bg-gradient-mid: 210 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (5% * var(--intensity-norm, 1)));
+    --bg-gradient-end: 190 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (4% * var(--intensity-norm, 1)));
+  }
+
+  /* ORANGE */
+  [data-theme="orange"] {
+    --background: 30 calc(30% * var(--intensity-norm, 1) * 3) calc(100% - (2% * var(--intensity-norm, 1)));
+    --foreground: 30 20% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 30 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 20% 20%;
+    --primary: 24 calc(95% * var(--intensity-norm, 1) * 1.5) calc(100% - (47% * var(--intensity-norm, 1)));
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --secondary-foreground: 30 20% 20%;
+    --muted: 30 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --muted-foreground: 30 10% 55%;
+    --accent: 24 calc(95% * var(--intensity-norm, 1) * 1.5) calc(100% - (4% * var(--intensity-norm, 1)));
+    --accent-foreground: 24 95% 40%;
+    --destructive: 0 calc(84% * var(--intensity-norm, 1) * 2) calc(100% - (40% * var(--intensity-norm, 1)));
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --input: 30 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --ring: 24 calc(95% * var(--intensity-norm, 1) * 1.5) calc(100% - (47% * var(--intensity-norm, 1)));
+    --bg-gradient-start: 30 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (8% * var(--intensity-norm, 1)));
+    --bg-gradient-mid: 30 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (6% * var(--intensity-norm, 1)));
+    --bg-gradient-end: 50 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (4% * var(--intensity-norm, 1)));
+  }
+
+  /* RED */
+  [data-theme="red"] {
+    --background: 0 calc(30% * var(--intensity-norm, 1) * 3) calc(100% - (2% * var(--intensity-norm, 1)));
+    --foreground: 0 20% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 20% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 20% 20%;
+    --primary: 346 calc(87% * var(--intensity-norm, 1) * 1.5) calc(100% - (57% * var(--intensity-norm, 1)));
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --secondary-foreground: 0 20% 20%;
+    --muted: 0 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --muted-foreground: 0 10% 55%;
+    --accent: 346 calc(87% * var(--intensity-norm, 1) * 1.5) calc(100% - (4% * var(--intensity-norm, 1)));
+    --accent-foreground: 346 87% 40%;
+    --destructive: 0 calc(84% * var(--intensity-norm, 1) * 2) calc(100% - (40% * var(--intensity-norm, 1)));
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --input: 0 calc(10% * var(--intensity-norm, 1) * 3) calc(100% - (8% * var(--intensity-norm, 1)));
+    --ring: 346 calc(87% * var(--intensity-norm, 1) * 1.5) calc(100% - (57% * var(--intensity-norm, 1)));
+    --bg-gradient-start: 0 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (7% * var(--intensity-norm, 1)));
+    --bg-gradient-mid: 0 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (5% * var(--intensity-norm, 1)));
+    --bg-gradient-end: 340 calc(90% * var(--intensity-norm, 1) * 1.5) calc(100% - (4% * var(--intensity-norm, 1)));
+  }
+
+  /* SLATE */
+  [data-theme="slate"] {
+    --background: 210 calc(40% * var(--intensity-norm, 1) * 3) calc(100% - (2% * var(--intensity-norm, 1)));
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 calc(47% * var(--intensity-norm, 1) * 2) calc(100% - (89% * var(--intensity-norm, 1)));
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 calc(40% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 calc(40% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 calc(40% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 calc(84% * var(--intensity-norm, 1) * 2) calc(100% - (40% * var(--intensity-norm, 1)));
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 calc(32% * var(--intensity-norm, 1) * 2) calc(100% - (9% * var(--intensity-norm, 1)));
+    --input: 214 calc(32% * var(--intensity-norm, 1) * 2) calc(100% - (9% * var(--intensity-norm, 1)));
+    --ring: 222 calc(47% * var(--intensity-norm, 1) * 2) calc(100% - (89% * var(--intensity-norm, 1)));
+    --bg-gradient-start: 210 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (10% * var(--intensity-norm, 1)));
+    --bg-gradient-mid: 210 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (7% * var(--intensity-norm, 1)));
+    --bg-gradient-end: 210 calc(20% * var(--intensity-norm, 1) * 3) calc(100% - (4% * var(--intensity-norm, 1)));
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: calc(16px * var(--text-scale, 1));
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "DM Sans", "Inter", system-ui, sans-serif;
+    @apply text-foreground;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--bg-gradient-start)) 0%,
+      hsl(var(--bg-gradient-mid)) 40%,
+      hsl(var(--bg-gradient-end)) 100%
+    );
+    min-height: 100vh;
+    transition: background 0.5s, color 0.3s;
+  }
+}
+
+/* Font */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+.font-serif {
+  font-family: 'DM Serif Display', Georgia, serif;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* Typing indicator bouncing dots */
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+/* Print styles — hide UI chrome, show only document content */
+@media print {
+  nav,
+  .doc-actions,
+  .share-modal,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .document-view {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .section-card {
+    break-inside: avoid;
+    border: 1px solid #e5e7eb !important;
+    background: white !important;
+    page-break-inside: avoid;
+  }
+}
