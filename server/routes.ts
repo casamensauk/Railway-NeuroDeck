@@ -254,16 +254,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // POST /api/deck/start — create new deck (resets existing)
+  // POST /api/deck/start — create new deck (resets existing) + sends AI opening message
   app.post("/api/deck/start", isAuthenticated, async (req: Request, res: Response) => {
     try {
       const deck = await storage.createDeck(req.session.userId!);
+
+      // Generate the AI's opening message immediately
+      const openingResponse = await sendConversationMessage([]);
+      const cleanOpening = openingResponse.replace(READY_MARKER, "").trim();
+      const openingMsg = await storage.addMessage(deck.id, "assistant", cleanOpening);
+
       res.status(201).json({
         id: deck.id,
         status: deck.status,
         readyToGenerate: deck.readyToGenerate,
         documentJson: null,
-        messages: [],
+        messages: [{
+          id: openingMsg.id,
+          role: openingMsg.role,
+          content: openingMsg.content,
+          createdAt: openingMsg.createdAt,
+        }],
       });
     } catch (error) {
       console.error("Error starting deck:", error);

@@ -184,15 +184,10 @@ export default function Conversation() {
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 py-6">
         <div className="max-w-2xl mx-auto">
-          {localMessages.length === 0 && !isSendingLocal && (
-            <div className="text-center py-12 text-muted-foreground text-sm">
-              Starting your conversation...
-            </div>
-          )}
           {localMessages.map((msg) => (
             <MessageBubble key={msg.id} message={msg} />
           ))}
-          {isSendingLocal && <TypingIndicator />}
+          {(isSendingLocal || (isLoadingDeck && localMessages.length === 0)) && <TypingIndicator />}
           <div ref={bottomRef} />
         </div>
       </div>
